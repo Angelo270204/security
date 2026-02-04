@@ -19,10 +19,21 @@ public class SecurityConfig {
 
     @Bean
     public UserDetailsService userDetailsService(){
+        var manager = new InMemoryUserDetailsManager();
+
         UserDetails user = User.withUsername("angelo")
                 .password("12345")
-                .authorities("read")
+                .roles("ADMIN")
                 .build();
-        return new InMemoryUserDetailsManager(user);
+
+        UserDetails user2 = User.withUsername("Jane")
+                .password("12345")
+                .roles("MANAGER")
+                .build();
+
+        manager.createUser(user);
+        manager.createUser(user2);
+
+        return manager;
     }
 }
